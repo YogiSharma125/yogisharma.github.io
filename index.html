@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07142f">
+<title>Happy Independence Day 🇮🇳</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{
+  overflow-x:hidden;color:#fff;
+  background:radial-gradient(circle at 50% 20%,#173b72 0,#07142f 38%,#020713 100%);
+}
+#space{position:fixed;inset:0;overflow:hidden;z-index:-2}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 2s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.saffron,.green{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(70px);opacity:.18}
+.saffron{background:#ff9933;left:-100px;top:20%}.green{background:#138808;right:-100px;bottom:10%}
+.rocket{position:absolute;left:-100px;bottom:8%;font-size:54px;animation:launch 9s linear infinite}
+@keyframes launch{0%{transform:translate(-5vw,10vh) rotate(-35deg);opacity:0}10%{opacity:1}100%{transform:translate(120vw,-115vh) rotate(-35deg);opacity:.15}}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.card{
+  width:min(560px,100%);padding:30px 22px 24px;text-align:center;
+  background:rgba(4,12,30,.72);border:1px solid rgba(255,255,255,.14);
+  border-radius:28px;box-shadow:0 24px 80px rgba(0,0,0,.45);backdrop-filter:blur(10px)
+}
+.flag{width:180px;height:108px;margin:0 auto 18px;border-radius:5px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);position:relative}
+.flag div{height:33.333%}.s{background:#ff9933}.w{background:#fff}.g{background:#138808}
+.chakra{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:31px;height:31px;border:2px solid #1b3f8f;border-radius:50%}
+.chakra:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:29px;background:#1b3f8f;transform:translate(-50%,-50%)}
+h1{font-size:clamp(30px,8vw,52px);margin:8px 0 8px;line-height:1.08}
+.subtitle{color:#dbe7ff;font-size:16px;margin:0 0 24px}
+input{
+  width:100%;padding:16px 17px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.09);color:#fff;font-size:18px;outline:none
+}
+input::placeholder{color:#aebbd1} input:focus{border-color:#ffb25c;box-shadow:0 0 0 3px rgba(255,153,51,.13)}
+button{
+  width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;
+  font-size:17px;font-weight:800;cursor:pointer;color:#07142f;
+  background:linear-gradient(90deg,#ff9933,#fff,#138808);transition:.2s
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.hidden{display:none}
+.greeting{font-size:clamp(27px,7vw,43px);line-height:1.15;margin:12px 0}
+.message{font-size:18px;line-height:1.6;color:#e5edfb;margin:12px auto 22px;max-width:470px}
+.created{margin-top:24px;font-size:14px;color:#aebbd1;letter-spacing:.4px}
+.created b{color:#fff}
+.badge{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;color:#dbe7ff}
+.share{background:#25D366;color:#fff}
+.back{background:rgba(255,255,255,.1);color:#fff}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div id="space"></div>
+<div class="saffron"></div><div class="green"></div>
+<div class="rocket">🚀</div>
+<canvas id="fx"></canvas>
+
+<div class="container">
+  <main class="card">
+    <section id="form">
+      <div class="flag"><div class="s"></div><div class="w"></div><div class="g"></div><div class="chakra"></div></div>
+      <span class="badge">🇮🇳 Independence Day 2026</span>
+      <h1>Happy Independence Day</h1>
+      <p class="subtitle">Enter your name to receive a special greeting.</p>
+      <input id="name" maxlength="40" autocomplete="name" placeholder="Enter your name" />
+      <button id="continue">Continue 🇮🇳</button>
+      <div class="created">Created by <b>Yogi</b></div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="flag"><div class="s"></div><div class="w"></div><div class="g"></div><div class="chakra"></div></div>
+      <div class="greeting" id="greeting"></div>
+      <div class="message">
+        May the spirit of freedom, unity and patriotism<br>
+        always shine brightly in your life.<br><strong>Jai Hind! 🇮🇳</strong>
+      </div>
+      <button class="share" id="share">Share on WhatsApp 💚</button>
+      <button class="back" id="back">Create another greeting</button>
+      <div class="created">Created by <b>Yogi</b></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const space=document.getElementById('space');
+for(let i=0;i<150;i++){
+  const s=document.createElement('i'); s.className='star';
+  s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  s.style.animationDuration=(1.2+Math.random()*3)+'s';
+  space.appendChild(s);
+}
+const form=document.getElementById('form'), result=document.getElementById('result');
+const input=document.getElementById('name'), greeting=document.getElementById('greeting');
+
+function cleanName(v){
+  return v.trim().replace(/\s+/g,' ').replace(/[<>]/g,'');
+}
+function showGreeting(){
+  const name=cleanName(input.value);
+  if(!name){ input.focus(); return; }
+  greeting.textContent=`Happy Independence Day, ${name} Ji! 🇮🇳`;
+  form.classList.add('hidden'); result.classList.remove('hidden');
+  fireworks();
+}
+document.getElementById('continue').onclick=showGreeting;
+input.addEventListener('keydown',e=>{if(e.key==='Enter')showGreeting()});
+document.getElementById('back').onclick=()=>{
+  result.classList.add('hidden'); form.classList.remove('hidden'); input.focus();
+};
+document.getElementById('share').onclick=()=>{
+  const text=`🇮🇳 Happy Independence Day, ${cleanName(input.value)} Ji! 🇮🇳\n\nMay the spirit of freedom, unity and patriotism always shine brightly in your life.\n\nJai Hind! 🇮🇳\n\nCreated by Yogi`;
+  const url=`https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+};
+
+// Simple tricolour-style celebratory particles
+function fireworks(){
+  const c=document.getElementById('fx'),ctx=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const colors=['#ff9933','#ffffff','#138808'];
+  let parts=[];
+  for(let k=0;k<3;k++){
+    const x=innerWidth*(.25+.25*k), y=innerHeight*(.25+.15*Math.random());
+    for(let i=0;i<70;i++){
+      const a=Math.random()*Math.PI*2, sp=2+Math.random()*5;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:80+Math.random()*30,color:colors[k]});
+    }
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+      ctx.globalAlpha=Math.max(0,p.life/100);ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();
+    });
+    frame++;
+    if(frame<120) requestAnimationFrame(draw); else ctx.clearRect(0,0,c.width,c.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
